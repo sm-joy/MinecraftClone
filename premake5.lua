@@ -38,7 +38,7 @@ project "minecraft"
 
     filter "system:windows"
 		cppdialect "C++17"
-		staticruntime "On"
+		staticruntime "off"
 		systemversion "latest"
 
 		defines
@@ -77,17 +77,33 @@ project "voxel_engine"
     }
 
     includedirs {
-        "modules/voxel_engine/include"
+        "modules/voxel_engine/include",
+		"vendor/glfw/include"
     }
+
+	links {
+		"glfw3"
+	}
+
+	libdirs {
+		"vendor/glfw/lib"
+	}
+
+	linkoptions { "-static" }
 
     filter "system:windows"
 		cppdialect "C++17"
-		staticruntime "On"
+		staticruntime "off"
 		systemversion "latest"
 
 		defines
 		{
 			"PLATFORM_WINDOWS"
+		}
+
+		links {
+			"opengl32",
+			"gdi32"
 		}
 
 	filter "configurations:Debug"
