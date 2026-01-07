@@ -1,3 +1,10 @@
 build/
 make_generate.bat
 vs_generate.bat
+modules/voxel_engine/voxel_engine.vcxproj
+modules/voxel_engine/voxel_engine.vcxproj.filters
+modules/voxel_engine/voxel_engine.vcxproj.user
+apps/minecraft/minecraft.vcxproj
+apps/minecraft/minecraft.vcxproj.user
+.vs/
+MinecraftClone.sln

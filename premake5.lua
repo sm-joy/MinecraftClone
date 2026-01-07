@@ -5,8 +5,8 @@ outputdir = "%{cfg.buildcfg}-%{cfg.system}-%{cfg.architecture}"
 
 workspace "MinecraftClone"
 	architecture "x64"
-    location ("build/" .. _ACTION)
-
+    --location ("build/" .. _ACTION)
+    
 	configurations
 	{
 		"Debug",
@@ -15,9 +15,11 @@ workspace "MinecraftClone"
 	}
 
 project "minecraft"
-    location ("build/" .. _ACTION  .. "/apps/minecraft")
+    -- location ("build/" .. _ACTION  .. "/apps/minecraft")
+    location "apps/minecraft"
     kind "ConsoleApp"
 	language "C++"
+    cppdialect "C++20"
 
     targetdir ("build/bin/" .. outputdir .. "/%{prj.name}")
 	objdir ("build/int/" .. outputdir .. "/%{prj.name}")
@@ -61,9 +63,11 @@ project "minecraft"
 
 
 project "voxel_engine"
-    location ("build/" .. _ACTION  .. "/modules/voxel_engine")
+    --location ("build/" .. _ACTION  .. "/modules/voxel_engine")
+    location "modules/voxel_engine"
     kind "StaticLib"
 	language "C++"
+    cppdialect "C++20"
 
     targetdir ("build/bin/" .. outputdir .. "/%{prj.name}")
 	objdir ("build/int/" .. outputdir .. "/%{prj.name}")

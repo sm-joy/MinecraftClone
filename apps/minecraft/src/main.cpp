@@ -1,6 +1,13 @@
 #include <engine.hpp>
 
+
+class MinecraftApp : public Application {
+
+};
+
 int main() {
-	test();
+	MinecraftApp app;
+	Engine::run(app);
 	return 0;
 }
+
