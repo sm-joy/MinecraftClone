@@ -1,5 +1,8 @@
 #pragma once
 
+#include <functional>
+
+class Event;
 
 enum class WindowMode {
 	WINDOWED = 0,
@@ -12,11 +15,12 @@ struct WinConfig {
 	int width;
 	int height;
 	bool resizable;
-	bool fullscreen;
 	bool vsync;
 	WindowMode mode = WindowMode::WINDOWED;
 
 	int center_x, center_y;
+
+	std::function<void(Event&)> eventCallBack = [](Event&) {};
 
 	WinConfig(
 		const char* title = "Basic Window",
@@ -30,8 +34,7 @@ struct WinConfig {
 		height(height),
 		resizable(resizable),
 		vsync(vsync),
-		mode(mode)
-	{
+		mode(mode) {
 		center_x = width / 2;
 		center_y = height / 2;
 	}

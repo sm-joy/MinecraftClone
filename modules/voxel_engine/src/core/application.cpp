@@ -1,7 +1,23 @@
 #include "application.hpp"
+#include "../event/event.hpp"
 
 void Application::setWindowConfig(const WinConfig& win_config) {
 	window.updateConfig(win_config);
+}
+
+void Application::onEvent(Event& event) {
+	EventDispatcher dispatcher(event);
+	dispatcher.on<WindowCloseEvent>(
+		[this] (WindowCloseEvent& e) {
+			running = false;
+			return true;
+		}
+	);
+}
+
+void Application::onUpdate(float dt) {
+	m_layer_stack.updateLayers(m_layer_context);
+	processLayerCommands();
 }
 
 void Application::processLayerCommands() {
@@ -34,6 +50,9 @@ void Application::processLayerCommands() {
 	m_layer_context.clear();
 }
 
-void Application::updateLayers() {
-	m_layer_stack.updateLayers(m_layer_context);
+Application::Application() : running(true) {
+	window.win_config.eventCallBack = [this](Event& event) {
+		onEvent(event);
+		m_layer_stack.propagateEvent(m_layer_context, event);
+	};
 }

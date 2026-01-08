@@ -1,12 +1,95 @@
 #include "window.hpp"
+#include "../event/event.hpp"
+
 #include <GLFW/glfw3.h>
 
 
-static void setGLFWCallbacks(GLFWwindow* window) {
+static void setGLFWCallbacks(GLFWwindow* glfwWindow) {
 	glfwSetFramebufferSizeCallback(
-		window, 
-		[] (GLFWwindow* window, int width, int height) {
+		glfwWindow,
+		[] (GLFWwindow* glfwWindow, int width, int height) {
 			glViewport(0, 0, width, height);
+		}
+	);
+
+	glfwSetCursorPosCallback(
+		glfwWindow,
+		[](GLFWwindow* glfwWindow, double xPos, double yPos) {
+			Window& window = *((Window*)glfwGetWindowUserPointer(glfwWindow));
+		}
+	);
+
+	glfwSetWindowCloseCallback(
+		glfwWindow,
+		[](GLFWwindow* glfwWindow) {
+			Window& window = *((Window*)glfwGetWindowUserPointer(glfwWindow));
+
+			WindowCloseEvent event;
+			window.win_config.eventCallBack(event);
+		}
+	);
+
+	glfwSetMouseButtonCallback(
+		glfwWindow,
+		[](GLFWwindow* glfwWindow, int button, int action, int mods) {
+			Window& window = *((Window*)glfwGetWindowUserPointer(glfwWindow));
+
+			switch (action) {
+			case GLFW_PRESS: {
+				MouseButtonPressedEvent event(button);
+				window.win_config.eventCallBack(event);
+				break;
+			}
+			case GLFW_RELEASE: {
+				MouseButtonReleasedEvent event(button);
+				window.win_config.eventCallBack(event);
+				break;
+			}
+			default:
+				break;
+			}
+		}
+	);
+
+	glfwSetKeyCallback(
+		glfwWindow,
+		[](GLFWwindow* glfwWindow, int key, int scancode, int action, int mods) {
+			Window& window = *((Window*)glfwGetWindowUserPointer(glfwWindow));
+			switch (action)
+			{
+			case GLFW_PRESS: case GLFW_REPEAT: {
+				KeyPressedEvent event(key, action == GLFW_REPEAT);
+				window.win_config.eventCallBack(event);
+			}
+				break;
+			case GLFW_RELEASE: {
+				KeyReleasedEvent event(key);
+				window.win_config.eventCallBack(event);
+				break;
+			}
+			default:
+				break;
+			}
+		}
+	);
+
+	glfwSetScrollCallback(
+		glfwWindow,
+		[](GLFWwindow* glfwWindow, double xOffset, double yOffset) {
+			Window& window = *((Window*)glfwGetWindowUserPointer(glfwWindow));
+
+			MouseScrolledEvent event(xOffset, yOffset);
+			window.win_config.eventCallBack(event);
+		}
+	);
+
+	glfwSetWindowSizeCallback(
+		glfwWindow,
+		[](GLFWwindow* glfwWindow, int width, int height) {
+			Window& window = *((Window*)glfwGetWindowUserPointer(glfwWindow));
+
+			WindowResizeEvent event(width, height);
+			window.win_config.eventCallBack(event);
 		}
 	);
 }

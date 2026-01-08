@@ -4,6 +4,7 @@
 
 class Layer;
 class LayerContext;
+class Event;
 
 class LayerStack {
 public:
@@ -15,7 +16,7 @@ public:
 	void popAllLayers();
 
 	void updateLayers(LayerContext& layer_context);
-	void propagateEvent(LayerContext& layer_context);
+	void propagateEvent(LayerContext& layer_context, Event& event);
 
 
 	bool isEmpty() const;

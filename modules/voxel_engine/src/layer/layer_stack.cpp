@@ -34,8 +34,8 @@ void LayerStack::updateLayers(LayerContext& layer_context) {
 		layer->onUpdate(layer_context);
 	}
 }
-void LayerStack::propagateEvent(LayerContext& layer_context) {
+void LayerStack::propagateEvent(LayerContext& layer_context, Event& event) {
 	for (auto it = m_layers.rbegin(); it != m_layers.rend(); ++it) {
-		(*it)->onEvent(layer_context);
+		(*it)->onEvent(layer_context, event);
 	}
 }

@@ -2,11 +2,9 @@
 
 void Engine::run(Application& app) {
 
-	while (!app.window.shouldClose()) {
-		app.updateLayers();
+	while (app.running) {
 		app.onUpdate(0.0);
-		app.processLayerCommands();
-
+		//render
 		app.window.update();
 	}
 }

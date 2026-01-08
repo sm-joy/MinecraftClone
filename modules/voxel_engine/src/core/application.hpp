@@ -4,21 +4,22 @@
 #include "../layer/layer_stack.hpp"
 #include "../layer/layer_context.hpp"    
 
+class Event;
 
 class Application {
 public: 
 
     Window window;
+    bool running = true;
 
     void setWindowConfig(const WinConfig& win_config);
-
+    Application();
     virtual ~Application() = default;
 
     virtual void onInit() {}
-    virtual void onUpdate(float dt) {}
+    virtual void onEvent(Event& event);
+    virtual void onUpdate(float dt);
     virtual void onShutdown() {}
-    void processLayerCommands();
-    void updateLayers();
 
 
     template<std::derived_from<Layer> TLayer, typename... Args>
@@ -27,6 +28,8 @@ public:
     }
 
 private:
+    void processLayerCommands();
+
     LayerStack m_layer_stack;
     LayerContext m_layer_context;
 };
