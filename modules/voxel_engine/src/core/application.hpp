@@ -2,16 +2,14 @@
 #include "../window/window.hpp"
 #include "../layer/layer.hpp"
 #include "../layer/layer_stack.hpp"
-#include "../layer/layer_context.hpp"    
+#include "../layer/layer_context.hpp"   
+#include "time.hpp"
+#include "../graphics/renderer.hpp"
 
 class Event;
 
 class Application {
-public: 
-
-    Window window;
-    bool running = true;
-
+public:
     void setWindowConfig(const WinConfig& win_config);
     Application();
     virtual ~Application() = default;
@@ -28,8 +26,16 @@ public:
     }
 
 private:
+    
+    friend class Engine;
+
     void processLayerCommands();
 
     LayerStack m_layer_stack;
     LayerContext m_layer_context;
+
+    Window window;
+    Clock clock;
+    Renderer renderer;
+    bool running = true;
 };

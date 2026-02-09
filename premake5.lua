@@ -39,7 +39,6 @@ project "minecraft"
     }
 
     filter "system:windows"
-		cppdialect "C++17"
 		staticruntime "off"
 		systemversion "latest"
 
@@ -62,6 +61,7 @@ project "minecraft"
 
 
 
+
 project "voxel_engine"
     --location ("build/" .. _ACTION  .. "/modules/voxel_engine")
     location "modules/voxel_engine"
@@ -78,11 +78,14 @@ project "voxel_engine"
         "modules/%{prj.name}/src/**.hpp",
         "modules/%{prj.name}/src/**.h",
         "modules/%{prj.name}/src/**.cpp",
+
+		"vendor/glad/src/glad.c"
     }
 
     includedirs {
         "modules/voxel_engine/include",
-		"vendor/glfw/include"
+		"vendor/glfw/include",
+		"vendor/glad/include"
     }
 
 	links {
@@ -96,7 +99,6 @@ project "voxel_engine"
 	linkoptions { "-static" }
 
     filter "system:windows"
-		cppdialect "C++17"
 		staticruntime "off"
 		systemversion "latest"
 
@@ -121,4 +123,5 @@ project "voxel_engine"
 	filter "configurations:Distribution"
 		defines "DISTRIBUTION"
 		optimize "On"
+
 

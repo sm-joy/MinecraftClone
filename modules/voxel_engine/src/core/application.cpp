@@ -15,7 +15,7 @@ void Application::onEvent(Event& event) {
 	);
 }
 
-void Application::onUpdate(float dt) {
+void Application::onUpdate(float dt) {  
 	m_layer_stack.updateLayers(m_layer_context);
 	processLayerCommands();
 }
@@ -50,7 +50,7 @@ void Application::processLayerCommands() {
 	m_layer_context.clear();
 }
 
-Application::Application() : running(true) {
+Application::Application() : running(true), renderer(RenderMode::RENDER_3D) {
 	window.win_config.eventCallBack = [this](Event& event) {
 		onEvent(event);
 		m_layer_stack.propagateEvent(m_layer_context, event);
